@@ -1,0 +1,1153 @@
+# Welcome to Great Expectations! Always know what to expect from your data.
+#
+# Here you can define datasources, batch kwargs generators, integrations and
+# more. This file is intended to be committed to your repo. For help with
+# configuration please:
+#   - Read our docs: https://docs.greatexpectations.io/docs/guides/connecting_to_your_data/connect_to_data_overview/#2-configure-your-datasource
+#   - Join our slack channel: http://greatexpectations.io/slack
+
+# config_version refers to the syntactic version of this config file, and is used in maintaining backwards compatibility
+# It is auto-generated and usually does not need to be changed.
+config_version: 4.0
+
+# This config file supports variable substitution which enables: 1) keeping
+# secrets out of source control & 2) environment-based configuration changes
+# such as staging vs prod.
+#
+# When GX encounters substitution syntax (like `my_key: ${my_value}` or
+# `my_key: $my_value`) in the great_expectations.yml file, it will attempt
+# to replace the value of `my_key` with the value from an environment
+# variable `my_value` or a corresponding key read from this config file,
+# which is defined through the `config_variables_file_path`.
+# Environment variables take precedence over variables defined here.
+#
+# Substitution values defined here can be a simple (non-nested) value,
+# nested value such as a dictionary, or an environment variable (i.e. ${ENV_VAR})
+#
+#
+# https://docs.greatexpectations.io/docs/guides/setup/configuring_data_contexts/how_to_configure_credentials
+
+
+config_variables_file_path: uncommitted/config_variables.yml
+
+# The plugins_directory will be added to your python path for custom modules
+# used to override and extend Great Expectations.
+plugins_directory: plugins/
+
+stores:
+# Stores are configurable places to store things like Expectations, Validations
+# Data Docs, and more. These are for advanced users only - most users can simply
+# leave this section alone.
+  expectations_store:
+    class_name: ExpectationsStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: expectations/
+
+  validation_results_store:
+    class_name: ValidationResultsStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: uncommitted/validations/
+
+  checkpoint_store:
+    class_name: CheckpointStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      suppress_store_backend_id: true
+      base_directory: checkpoints/
+
+  validation_definition_store:
+    class_name: ValidationDefinitionStore
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: validation_definitions/
+
+expectations_store_name: expectations_store
+validation_results_store_name: validation_results_store
+checkpoint_store_name: checkpoint_store
+
+data_docs_sites:
+  # Data Docs make it simple to visualize data quality in your project. These
+  # include Expectations, Validations & Profiles. The are built for all
+  # Datasources from JSON artifacts in the local repo including validations &
+  # profiles from the uncommitted directory. Read more at https://docs.greatexpectations.io/docs/terms/data_docs
+  local_site:
+    class_name: SiteBuilder
+    show_how_to_buttons: true
+    store_backend:
+      class_name: TupleFilesystemStoreBackend
+      base_directory: uncommitted/data_docs/local_site/
+    site_index_builder:
+      class_name: DefaultSiteIndexBuilder
+fluent_datasources:
+  pandas_20260327053216:
+    type: pandas
+    id: 8517fe42-5cfd-4029-841c-2729c204170f
+    assets:
+      data_20260327053216:
+        type: dataframe
+        id: a2ab20d9-d1c8-4283-9e02-46e30f517bbb
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327053216:
+            id: 4fdbd7cb-ea7b-40bd-b11e-2c407456d945
+            partitioner:
+  pandas_20260327053310:
+    type: pandas
+    id: c3cbba96-dd30-4a86-bcc6-f62d2f366443
+    assets:
+      data_20260327053310:
+        type: dataframe
+        id: 3c9dd27a-c95e-4e67-8df9-9ab929962cd2
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327053310:
+            id: 68298b42-4044-4e78-bf35-78c3b457c845
+            partitioner:
+  pandas_20260327053418:
+    type: pandas
+    id: 09ed017a-ce55-49d1-a423-963b6db8f723
+    assets:
+      data_20260327053418:
+        type: dataframe
+        id: 71fef7ed-9994-4d21-8ca5-22b443d37bf3
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327053418:
+            id: 561aae16-4a53-4ed6-a90c-1144694c505c
+            partitioner:
+  pandas_20260327053515:
+    type: pandas
+    id: dc193e4e-3b2a-4bc6-bdcc-2ee1a1467f0a
+    assets:
+      data_20260327053515:
+        type: dataframe
+        id: 87d4899c-7792-41d9-9209-c5d4cbd60a5e
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327053515:
+            id: d518715d-d4c8-4e86-98c9-aee6e05610ab
+            partitioner:
+  pandas_20260327053622:
+    type: pandas
+    id: fb83e00d-c30e-413d-8c11-055f2f27cd1b
+    assets:
+      data_20260327053622:
+        type: dataframe
+        id: 220ae6b5-d86f-48ef-9a3d-9ae3199a70d8
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327053622:
+            id: c3d50b22-6fa3-4c8e-991d-48cc1444a93a
+            partitioner:
+  pandas_20260327053714:
+    type: pandas
+    id: 9b0f94b0-e38b-40fd-95b8-7b6e0abbb25a
+    assets:
+      data_20260327053714:
+        type: dataframe
+        id: 3f34df95-8310-4484-94a8-8519423fb728
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327053714:
+            id: 7fd279e8-5fa2-40ad-8180-fb37f45752d5
+            partitioner:
+  pandas_20260327054014:
+    type: pandas
+    id: 317ffc2c-18f1-41aa-acbf-43fd795d5fe2
+    assets:
+      data_20260327054014:
+        type: dataframe
+        id: c266f337-ff50-4154-a136-0e5ed845751e
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327054014:
+            id: a44bdc1a-e5e7-4db9-aef6-2edf904f4c5f
+            partitioner:
+  pandas_20260327054027:
+    type: pandas
+    id: 4253d577-f79b-4b15-8bfa-f01e0b5af289
+    assets:
+      data_20260327054027:
+        type: dataframe
+        id: e0979964-f659-42b0-8c3c-9dbc0daac866
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327054027:
+            id: da97b043-7b1d-40d7-afe8-9e03b6fb53e5
+            partitioner:
+  pandas_20260327054125:
+    type: pandas
+    id: dc99ba26-df82-4d2e-82f5-29794f39aa41
+    assets:
+      data_20260327054125:
+        type: dataframe
+        id: 6571a71a-a4d3-48ed-ace7-69e4782df339
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327054125:
+            id: 60501fb5-a06a-4b1c-9190-0ead05116b5e
+            partitioner:
+  pandas_20260327054212:
+    type: pandas
+    id: 43ad6335-a708-4b05-9ca0-b97792c1379a
+    assets:
+      data_20260327054212:
+        type: dataframe
+        id: c8480524-7e6c-4f62-a41f-52e0254f393f
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327054212:
+            id: 69a69f14-14bb-40b0-8871-9b5b0b74dafe
+            partitioner:
+  pandas_20260327054310:
+    type: pandas
+    id: 67c483c5-0464-45bc-8333-b35922df180c
+    assets:
+      data_20260327054310:
+        type: dataframe
+        id: 0bbc8d38-6dda-440f-b41f-71e1a84dad1d
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327054310:
+            id: aae98f65-1b37-44cf-b45d-0d789750fe41
+            partitioner:
+  pandas_20260327054423:
+    type: pandas
+    id: 36cf8c22-84e5-4355-a24a-77aa41f4cfe6
+    assets:
+      data_20260327054423:
+        type: dataframe
+        id: c381907d-a979-43ee-9674-17d82efaaecb
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327054423:
+            id: b57ab1ae-4b7d-4040-a644-bec722fe959d
+            partitioner:
+  pandas_20260327054510:
+    type: pandas
+    id: 3a0ff71a-9d7e-4d72-8abe-28aa49c8497c
+    assets:
+      data_20260327054510:
+        type: dataframe
+        id: fef790aa-5134-4d06-8257-0db48b027d42
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327054510:
+            id: aa33a0b7-ba38-4207-9a62-1e2d33bb8a52
+            partitioner:
+  pandas_20260327054625:
+    type: pandas
+    id: 55ff2153-3416-4298-a91c-93529151a56d
+    assets:
+      data_20260327054625:
+        type: dataframe
+        id: aeb376d4-2042-422d-87f0-4be96efe1796
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327054625:
+            id: 06a1d14b-3a38-4f75-89c9-9a696d7b26c7
+            partitioner:
+  pandas_20260327055844:
+    type: pandas
+    id: e8d0ac0e-f680-49c9-9d34-ce6fd53a09c0
+    assets:
+      data_20260327055844:
+        type: dataframe
+        id: d3600b28-3649-42db-85b3-fb77e9fc1fe9
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327055844:
+            id: 9ca02a5f-fbb6-47bc-8b43-b4571ca6b03f
+            partitioner:
+  pandas_20260327055912:
+    type: pandas
+    id: df3dd0a1-d67d-4542-b767-884564a5c81f
+    assets:
+      data_20260327055912:
+        type: dataframe
+        id: a427de5c-fddf-4878-a2b2-f152f4091b39
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327055912:
+            id: ba4cc746-a126-45c5-a2a5-b94e3a971b80
+            partitioner:
+  pandas_20260327060011:
+    type: pandas
+    id: 24d411af-f1a6-4e8b-9c3d-05fd9cc99d30
+    assets:
+      data_20260327060011:
+        type: dataframe
+        id: 70fd78e9-7c96-4d70-b023-5c6cae56753d
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060011:
+            id: 94221006-854d-439f-981a-56edee1e7b44
+            partitioner:
+  pandas_20260327060116:
+    type: pandas
+    id: d1b1d653-4c28-4aef-bbbf-29e86d3a64e4
+    assets:
+      data_20260327060116:
+        type: dataframe
+        id: 47bcd188-090c-40b9-93c8-3f9dcda832ad
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060116:
+            id: dfffffe8-09ec-4fd4-b64f-978723ff97ae
+            partitioner:
+  pandas_20260327060209:
+    type: pandas
+    id: addc60a7-e83c-4da1-b025-39a15af0233f
+    assets:
+      data_20260327060209:
+        type: dataframe
+        id: 98000645-d968-4f11-aa0f-28d5df5b797a
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060209:
+            id: 7f192461-d56e-474c-9e2d-e328399189c0
+            partitioner:
+  pandas_20260327060310:
+    type: pandas
+    id: af7cbae2-74a8-41cf-a9f6-310be039daf0
+    assets:
+      data_20260327060310:
+        type: dataframe
+        id: 2d2a84c3-6693-4d38-a4ff-9b0416aea9c1
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060310:
+            id: 7e6bd385-de91-4dcd-bef5-c452f51d1fc5
+            partitioner:
+  pandas_20260327060408:
+    type: pandas
+    id: 6e6d26dd-751d-4f22-9c52-bcea969a575b
+    assets:
+      data_20260327060408:
+        type: dataframe
+        id: 320b1ffa-4c97-48a5-908e-083565be7a45
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060408:
+            id: daab9665-4c02-4e72-abab-59fd44eabfee
+            partitioner:
+  pandas_20260327060526:
+    type: pandas
+    id: 4c881ac5-15c1-4667-8f3f-fb932ecc3d4b
+    assets:
+      data_20260327060526:
+        type: dataframe
+        id: 5dc31540-36b0-4627-8f4e-2100c2a87991
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060526:
+            id: ea999c94-7c29-4813-b9a2-b25767eaf32b
+            partitioner:
+  pandas_20260327060628:
+    type: pandas
+    id: 29ae475d-9c6e-4a2d-975e-f8a04180450c
+    assets:
+      data_20260327060628:
+        type: dataframe
+        id: 9f577ec3-d0f3-4119-97a2-cc551decb355
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060628:
+            id: abbec658-57a7-4bf4-9952-30aba6b77a2b
+            partitioner:
+  pandas_20260327060734:
+    type: pandas
+    id: a871476e-95fa-4958-8a44-d3c4317ea903
+    assets:
+      data_20260327060734:
+        type: dataframe
+        id: 53ef29b1-3b73-428b-a32e-655c46c6ac45
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060734:
+            id: 57fd5901-9662-4b12-8a99-0b8d113a0015
+            partitioner:
+  pandas_20260327060819:
+    type: pandas
+    id: 7cb1cc87-eff8-475f-9610-27d522d672ad
+    assets:
+      data_20260327060819:
+        type: dataframe
+        id: 33e28536-f2a3-40c7-8533-ba31e86ec32a
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060819:
+            id: 6eaf50a1-ee5d-47bf-a901-fb5620e31679
+            partitioner:
+  pandas_20260327060912:
+    type: pandas
+    id: e886598b-2f79-40aa-a7bb-03d5fedbc8c0
+    assets:
+      data_20260327060912:
+        type: dataframe
+        id: 3263befe-76f2-48ae-88b0-0c13443a3724
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327060912:
+            id: 6500be0b-7df1-471f-abe4-1467fdafd3af
+            partitioner:
+  pandas_20260327061015:
+    type: pandas
+    id: 01cb829d-a212-47b0-bd16-6c8ac64db7f3
+    assets:
+      data_20260327061015:
+        type: dataframe
+        id: 9439c47f-1bbc-4e1f-af14-33d128d4e524
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061015:
+            id: 68b6fcc7-02e1-4f04-8889-55e58bbe7108
+            partitioner:
+  pandas_20260327061114:
+    type: pandas
+    id: d665b504-cadf-4d22-9fc6-551bc36a22ea
+    assets:
+      data_20260327061114:
+        type: dataframe
+        id: 85748365-7582-4036-bba5-f8ab97052c2f
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061114:
+            id: 76439032-bc05-4f7b-95ee-2f3b356bec35
+            partitioner:
+  pandas_20260327061213:
+    type: pandas
+    id: c0e9b0b5-9fc2-415f-886d-a4dc1b5d2a87
+    assets:
+      data_20260327061213:
+        type: dataframe
+        id: 9058df00-e042-4aec-b283-fb6e6a889419
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061213:
+            id: 5987047c-28bc-47df-89b2-fe26bab2ffc7
+            partitioner:
+  pandas_20260327061338:
+    type: pandas
+    id: 0fc3f9ef-149c-4f59-bdb3-d06e10ca5b2c
+    assets:
+      data_20260327061338:
+        type: dataframe
+        id: d5212e63-e75c-45d7-ae8c-0c8eeb96a990
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061338:
+            id: ec545cc6-2803-4226-b09d-7e708871b73c
+            partitioner:
+  pandas_20260327061448:
+    type: pandas
+    id: fc56a761-4ffc-456b-9a36-5e1474977931
+    assets:
+      data_20260327061448:
+        type: dataframe
+        id: ea06907e-6b56-491f-9e3f-2549dbe37679
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061448:
+            id: a812944f-c9f4-43a0-a24c-e9a48d1886e6
+            partitioner:
+  pandas_20260327061543:
+    type: pandas
+    id: 09a4e7d9-44d8-4d3e-b49b-dcc9ed826617
+    assets:
+      data_20260327061543:
+        type: dataframe
+        id: b34170fb-3177-439b-88bd-b48f13b7722a
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061543:
+            id: 50b53f80-667a-45c2-bcf7-e6c9017ae4f2
+            partitioner:
+  pandas_20260327061625:
+    type: pandas
+    id: 5c184723-b687-47bf-9427-6b294bcd84dd
+    assets:
+      data_20260327061625:
+        type: dataframe
+        id: 7ebc988e-0e06-4a98-87b7-37cb7862f0b4
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061625:
+            id: df6b0577-27f3-4999-b25d-c444377e06c4
+            partitioner:
+  pandas_20260327061724:
+    type: pandas
+    id: bddcbfc3-e201-4ba2-acff-c46c54be394c
+    assets:
+      data_20260327061724:
+        type: dataframe
+        id: eb3b7b95-9aea-4939-8903-a280f3c16479
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061724:
+            id: c58a39de-ff92-4b38-af16-1f0dbc9afeae
+            partitioner:
+  pandas_20260327061824:
+    type: pandas
+    id: 8ad3226c-0e86-4a89-9b11-30ea41548a35
+    assets:
+      data_20260327061824:
+        type: dataframe
+        id: 83fd5e79-7104-4920-b92d-422ac7242ffe
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061824:
+            id: fc2b3a33-9432-486b-93d1-831b8a4b9ca0
+            partitioner:
+  pandas_20260327061926:
+    type: pandas
+    id: 276fa9d0-ad6c-4c20-8ed7-0901197dce6f
+    assets:
+      data_20260327061926:
+        type: dataframe
+        id: 08e1a431-6d42-4496-bb72-0c4615b5dd7b
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327061926:
+            id: 132feea7-8fb0-4b53-a846-0431e1f8d2b2
+            partitioner:
+  pandas_20260327062018:
+    type: pandas
+    id: f5476356-b3b6-4c49-8d03-c950bfa71717
+    assets:
+      data_20260327062018:
+        type: dataframe
+        id: fddb2cc2-1c7a-410b-a4f4-c9a8a4e727e1
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327062018:
+            id: e59d048b-af5f-4b78-8913-fbab6b2e2b28
+            partitioner:
+  pandas_20260327062123:
+    type: pandas
+    id: c99e0e0d-519c-4544-8a9a-669e98dbfb71
+    assets:
+      data_20260327062123:
+        type: dataframe
+        id: 5f6e0807-d11a-4991-ad4a-49b1eb20f19d
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327062123:
+            id: b94b1c70-4702-4a8c-8719-7e7a7c9bb1aa
+            partitioner:
+  pandas_20260327062215:
+    type: pandas
+    id: 329212dc-4dee-4c1e-aa29-3236e3011b7b
+    assets:
+      data_20260327062215:
+        type: dataframe
+        id: d4b874c8-5b3e-4cfa-9850-7d71d25a64d4
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327062215:
+            id: 73c64f7d-af09-4320-8c33-f5afc608a5d0
+            partitioner:
+  pandas_20260327062530:
+    type: pandas
+    id: 10d4b233-3e13-4873-8885-7acc8f3ae5ef
+    assets:
+      data_20260327062530:
+        type: dataframe
+        id: d021fc41-38a7-4135-a989-dd85568d27e0
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327062530:
+            id: 15854ad4-888c-466c-8a56-dd57676da23a
+            partitioner:
+  pandas_20260327062637:
+    type: pandas
+    id: 5356c675-67bc-41ca-9a91-ed85dc7a2416
+    assets:
+      data_20260327062637:
+        type: dataframe
+        id: 2eab3f98-15c0-4b0a-9b16-795505fa2cd7
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327062637:
+            id: f2360c7e-b897-49a9-bdc1-aad5174d97b4
+            partitioner:
+  pandas_20260327062708:
+    type: pandas
+    id: 56d20140-4f28-4daa-8d33-f8f3c1a1de45
+    assets:
+      data_20260327062708:
+        type: dataframe
+        id: f6c2e758-2845-4b13-9eb6-c4ec783ddf40
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327062708:
+            id: 48f07509-bb15-4ce9-9cf6-926ba9c91541
+            partitioner:
+  pandas_20260327091321:
+    type: pandas
+    id: db592cfb-7498-4dc4-a515-88d8495fa85b
+    assets:
+      data_20260327091321:
+        type: dataframe
+        id: c0cee4e0-41cd-4c51-bb09-1f59f75fc276
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327091321:
+            id: 115acee0-003c-46cc-9f56-31a7c633b2f2
+            partitioner:
+  pandas_20260327091336:
+    type: pandas
+    id: 84262bce-df4b-429c-b5b9-f9046f6fba4a
+    assets:
+      data_20260327091336:
+        type: dataframe
+        id: 166c4db2-b315-4d98-97a9-fd6245070d6d
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327091336:
+            id: 7120f894-9f10-4610-abf8-6596312a0191
+            partitioner:
+  pandas_20260327091439:
+    type: pandas
+    id: 9c585b7a-4aa4-402d-99fb-c605845ce2ee
+    assets:
+      data_20260327091439:
+        type: dataframe
+        id: d3acf564-20c6-416f-bcb4-08681f5b4b91
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327091439:
+            id: e3953036-0a30-4d19-9913-92929fd63df6
+            partitioner:
+  pandas_20260327091534:
+    type: pandas
+    id: cda716b5-9a67-4ff0-8b28-9438583add38
+    assets:
+      data_20260327091534:
+        type: dataframe
+        id: a607f06c-1e66-4e96-80af-7c4bc1d0efda
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327091534:
+            id: ca4f0e9a-d8a3-4716-9b27-4db9fc5bdd4b
+            partitioner:
+  pandas_20260327091629:
+    type: pandas
+    id: 836bb497-1ede-42ea-8328-3dd0dad80b83
+    assets:
+      data_20260327091629:
+        type: dataframe
+        id: a6d23526-819b-4cc5-9e43-414b97959127
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327091629:
+            id: 5cd17dca-3123-46e9-abe5-6cefc02514f6
+            partitioner:
+  pandas_20260327091748:
+    type: pandas
+    id: 54dc2ad0-f9d2-49ff-a1ff-b850ffe37607
+    assets:
+      data_20260327091748:
+        type: dataframe
+        id: c60078d1-c1a3-439e-a515-1fce3ac7c3d5
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327091748:
+            id: 0505d4d7-0ae3-4cb2-a5fe-d550f998d2ae
+            partitioner:
+  pandas_20260327091950:
+    type: pandas
+    id: a694d94b-68b0-4fb1-af3a-9d270d207c1b
+    assets:
+      data_20260327091950:
+        type: dataframe
+        id: 8c7c993f-ebae-46c8-8dd8-aa4024c8bd61
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327091950:
+            id: 190e5503-b559-4874-b674-6815abceb388
+            partitioner:
+  pandas_20260327092354:
+    type: pandas
+    id: 2ae803d8-4db9-48a8-b6f5-ac3d7171f690
+    assets:
+      data_20260327092354:
+        type: dataframe
+        id: 67330ee8-a010-4818-9306-af2843dc99bd
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327092354:
+            id: 0272086b-da2f-446a-a49f-5ed79288a04e
+            partitioner:
+  pandas_20260327092721:
+    type: pandas
+    id: cbffc1c6-1f94-4ffb-88d6-ceafe500ad1c
+    assets:
+      data_20260327092721:
+        type: dataframe
+        id: 785d2637-c26d-4c98-9db9-80701c8c88ad
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327092721:
+            id: a18295c0-3a1d-4ca2-8862-28f112546392
+            partitioner:
+  pandas_20260327094343:
+    type: pandas
+    id: 5d587465-5a6f-41b5-9298-6f2c94b6478e
+    assets:
+      data_20260327094343:
+        type: dataframe
+        id: 5091e485-5973-491d-8663-df20bca427f2
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327094343:
+            id: 2eb1c490-8360-4446-bd75-8fdc308a6ad6
+            partitioner:
+  pandas_20260327094400:
+    type: pandas
+    id: 0ca508de-b9e0-4698-89ea-237c4d7a9037
+    assets:
+      data_20260327094400:
+        type: dataframe
+        id: 97a3d057-f96b-440a-8a45-ab468402f0da
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327094400:
+            id: 3a428ae6-da18-4178-b2d6-3e0c8a2f38c4
+            partitioner:
+  pandas_20260327094908:
+    type: pandas
+    id: e612603b-61f5-4b74-b434-7f05707b5b85
+    assets:
+      data_20260327094908:
+        type: dataframe
+        id: b40e1e67-33cd-41b2-bd17-677151379d96
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327094908:
+            id: a0ef82cf-d2a3-40e5-83a3-f2203d85dd60
+            partitioner:
+  pandas_20260327100017:
+    type: pandas
+    id: 81b33a6f-7bc9-4d16-8e1a-1b6a75ef6e1d
+    assets:
+      data_20260327100017:
+        type: dataframe
+        id: dd372ed0-5edf-4a38-920c-d841bb5514ba
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327100017:
+            id: 142e4fdc-dda1-4cd0-a8dc-9ca626b451c0
+            partitioner:
+  pandas_20260327100119:
+    type: pandas
+    id: 84939614-158e-4a80-b1ef-011365c0abd4
+    assets:
+      data_20260327100119:
+        type: dataframe
+        id: 305eee93-2169-4ba2-b9d6-5c90f23662cc
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327100119:
+            id: ffc1ef4a-009e-4b64-a9a0-0c9908a30051
+            partitioner:
+  pandas_20260327100223:
+    type: pandas
+    id: 3a9718ff-d814-4f3f-8bff-58b4bab6e66f
+    assets:
+      data_20260327100223:
+        type: dataframe
+        id: 23af310c-d152-4bc9-a772-f60509f20537
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327100223:
+            id: 876c8cd8-842c-463f-9b70-e0f8357460e2
+            partitioner:
+  pandas_20260327111725:
+    type: pandas
+    id: 8802b23b-2cf0-40b6-86a9-9fbd7775310a
+    assets:
+      data_20260327111725:
+        type: dataframe
+        id: 857e88da-824e-4c64-975d-e29f8d85565b
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327111725:
+            id: 500c74c7-29d6-4633-88ad-de8a5a86b34a
+            partitioner:
+  pandas_20260327111731:
+    type: pandas
+    id: 8902ed46-00ed-4f17-9777-a423b758ddcb
+    assets:
+      data_20260327111731:
+        type: dataframe
+        id: dc459c20-2c73-4277-8ecf-78429efc6bda
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327111731:
+            id: 2e4c81c7-723b-4d8b-a030-68b3e0e2edb8
+            partitioner:
+  pandas_20260327111837:
+    type: pandas
+    id: f535f2ed-f3ef-4a68-8c10-6edad8696436
+    assets:
+      data_20260327111837:
+        type: dataframe
+        id: 4cfba47d-a7f9-45c6-bd49-29697b3550e7
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327111837:
+            id: 62f4df85-9787-4c83-b6d2-63252643ba0e
+            partitioner:
+  pandas_20260327111927:
+    type: pandas
+    id: 2de3abbe-5855-4ada-b7cc-b06ec69df971
+    assets:
+      data_20260327111927:
+        type: dataframe
+        id: f320ec9c-8038-4f59-b86a-d2676ec2b867
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327111927:
+            id: b20753b9-5383-42a3-9ea1-caebe77592e0
+            partitioner:
+  pandas_20260327112038:
+    type: pandas
+    id: fc16be07-e02b-4c8a-b6e1-1f197864d414
+    assets:
+      data_20260327112038:
+        type: dataframe
+        id: 8087f3ac-96c3-4ba6-a652-50cf261ca2fc
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327112038:
+            id: be80eea1-f996-4d85-9704-b046b3e61621
+            partitioner:
+  pandas_20260327112200:
+    type: pandas
+    id: 1f1506f8-652e-49e1-88d1-dbfa526eac75
+    assets:
+      data_20260327112200:
+        type: dataframe
+        id: 4ff3b7df-1087-487a-a0c8-f3221291329b
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327112200:
+            id: c255026f-f04d-4c91-8591-e3baa0a6a964
+            partitioner:
+  pandas_20260327112248:
+    type: pandas
+    id: 2bd08d8c-fe49-4c8d-b0e6-2ee8ab0e71a0
+    assets:
+      data_20260327112248:
+        type: dataframe
+        id: 34622a12-b430-4bd7-8bc2-6e6d103ac16d
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327112248:
+            id: 88afdff0-5bf5-4ae9-a6bd-2365d6b297fa
+            partitioner:
+  pandas_20260327112343:
+    type: pandas
+    id: 5179323d-0893-4601-b5de-ea46f788d5ba
+    assets:
+      data_20260327112343:
+        type: dataframe
+        id: 139036a4-77fa-49bd-b938-f0bef737678a
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327112343:
+            id: 5f0e2ef0-d2e1-4e67-a14c-67d72e630c87
+            partitioner:
+  pandas_20260327113527:
+    type: pandas
+    id: 0b80e83d-b8fb-4a71-b2e0-98cd4cc66d0c
+    assets:
+      data_20260327113527:
+        type: dataframe
+        id: af1fc26d-54c8-4c42-a17f-9cceded2a31c
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327113527:
+            id: 37c5b3b2-a3ae-4a1b-b8df-2546fcc8adcd
+            partitioner:
+  pandas_20260327113642:
+    type: pandas
+    id: 08c6bd1e-713d-4632-8b06-2d6b9a347624
+    assets:
+      data_20260327113642:
+        type: dataframe
+        id: 94bf793d-6f36-4f33-9c33-c7eeaa85dce0
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327113642:
+            id: 9bb31af9-15a9-4a32-b1f6-4ebebcf4c471
+            partitioner:
+  pandas_20260327113722:
+    type: pandas
+    id: 4d43a0da-6249-4750-aefd-ef33329e4fd5
+    assets:
+      data_20260327113722:
+        type: dataframe
+        id: 6d231e47-fa28-46b0-804c-4cfdb450355c
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327113722:
+            id: 20f212d5-5a20-4652-8809-f8bef0f16203
+            partitioner:
+  pandas_20260327114056:
+    type: pandas
+    id: 752ee57c-c6f6-4e70-bf83-6a860c345289
+    assets:
+      data_20260327114056:
+        type: dataframe
+        id: aec0f81a-70e7-49f2-9e71-7951d8676382
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114056:
+            id: 6360a9c0-c058-4822-801a-90ed8f481495
+            partitioner:
+  pandas_20260327114120:
+    type: pandas
+    id: 6d0d8f3b-9958-4117-9710-f16f59fb2d05
+    assets:
+      data_20260327114120:
+        type: dataframe
+        id: 5a9047a7-73ba-433a-8f26-a3172ae05b04
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114120:
+            id: f07a527b-2163-4f3c-9386-2f1e4e601e39
+            partitioner:
+  pandas_20260327114341:
+    type: pandas
+    id: 187b0b0c-22f0-4f1e-b0ad-90160c993e3b
+    assets:
+      data_20260327114341:
+        type: dataframe
+        id: d5c7dbd4-346b-431d-839c-b0d0afc062f3
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114341:
+            id: 7072ef28-f06a-4bee-804f-65b52b113136
+            partitioner:
+  pandas_20260327114431:
+    type: pandas
+    id: 29b0989a-d12d-49f6-aa08-965f63164e60
+    assets:
+      data_20260327114431:
+        type: dataframe
+        id: 4fb469c2-6ac4-4848-a798-f6c394608891
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114431:
+            id: 0ee229da-31ed-4805-8a67-3b55cc0781ef
+            partitioner:
+  pandas_20260327114601:
+    type: pandas
+    id: bf38730d-da5d-41d4-b19e-bdcfa7e623d8
+    assets:
+      data_20260327114601:
+        type: dataframe
+        id: 2c0c0ca9-3789-45ea-b594-6e9ce18ea834
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114601:
+            id: cdc13f68-b78b-45d4-b704-2ee5e45b038f
+            partitioner:
+  pandas_20260327114609:
+    type: pandas
+    id: 07cfc3e9-bd8f-4472-b77b-46d2aa09dccb
+    assets:
+      data_20260327114609:
+        type: dataframe
+        id: 66bfac26-3ca8-4c0f-a5e8-f0b8c0879eb2
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114609:
+            id: dd614034-41ef-41d9-b3ff-e7287184af29
+            partitioner:
+  pandas_20260327114641:
+    type: pandas
+    id: 425733e4-cd12-4033-87fe-1e0fe8618a44
+    assets:
+      data_20260327114641:
+        type: dataframe
+        id: 192cecec-da72-447e-aeb3-cbf2be181a50
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114641:
+            id: b7bd4bda-22e9-4931-862c-ea8fa0358eff
+            partitioner:
+  pandas_20260327114806:
+    type: pandas
+    id: e1eb9d84-6fd0-48aa-a901-bab3c091b5b9
+    assets:
+      data_20260327114806:
+        type: dataframe
+        id: 2c4c3ce2-a2a8-44cc-b642-cf9355509e86
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114806:
+            id: 8a1dbfe9-cb46-4a5e-9227-c1920fd168bf
+            partitioner:
+  pandas_20260327114937:
+    type: pandas
+    id: e2d84de9-2246-4dfc-9fed-989c060a4c70
+    assets:
+      data_20260327114937:
+        type: dataframe
+        id: 013ce6b1-ca4b-4e64-8d5c-4ee7d3527768
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114937:
+            id: b074e3a1-3d2b-45e2-a539-cc79229023b1
+            partitioner:
+  pandas_20260327114949:
+    type: pandas
+    id: 7938e844-c26d-4ccc-890a-7747c81326d6
+    assets:
+      data_20260327114949:
+        type: dataframe
+        id: d46b785d-4e5d-4988-81cc-8d042876f201
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327114949:
+            id: 3e9c6cab-20d7-429e-b350-fe133c3a8647
+            partitioner:
+  pandas_20260327115303:
+    type: pandas
+    id: 681ce19d-bdff-4218-9b18-d4fa2640120f
+    assets:
+      data_20260327115303:
+        type: dataframe
+        id: 9fbca238-b844-419d-bc2e-e5e233406977
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327115303:
+            id: 9723daa5-4f0f-40fb-ae45-a6902ac80c02
+            partitioner:
+  pandas_20260327115505:
+    type: pandas
+    id: 991504b9-440a-4d85-a911-014620255e58
+    assets:
+      data_20260327115505:
+        type: dataframe
+        id: 0217f438-9900-4bdf-a1d9-780219be0265
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327115505:
+            id: dd065e10-809c-43d7-a014-273eef6adda6
+            partitioner:
+  pandas_20260327115714:
+    type: pandas
+    id: 71b0bb7a-22a0-4f6f-9735-adcf4067120f
+    assets:
+      data_20260327115714:
+        type: dataframe
+        id: 24641396-c2cc-48e2-840d-08e5b117ea79
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327115714:
+            id: 0ddaaf65-fe3d-456c-a270-8cc30bc314f9
+            partitioner:
+  pandas_20260327115722:
+    type: pandas
+    id: 3c0c92da-f5a2-45d0-bd9c-4a916d746bed
+    assets:
+      data_20260327115722:
+        type: dataframe
+        id: 187401cd-b85e-4acf-b97d-2952e0450e1c
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327115722:
+            id: cb92f811-d9d1-40e4-8507-ec73fed2edd5
+            partitioner:
+  pandas_20260327115735:
+    type: pandas
+    id: ae282558-1868-4c1e-9962-57b68731cc34
+    assets:
+      data_20260327115735:
+        type: dataframe
+        id: 6f17e8f6-b34e-4c59-a631-6638914f427f
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327115735:
+            id: 9daeadd2-7142-4f39-ab62-45859aac361a
+            partitioner:
+  pandas_20260327120001:
+    type: pandas
+    id: 44616326-8b39-4c34-8416-73713c9f84e2
+    assets:
+      data_20260327120001:
+        type: dataframe
+        id: d858507f-7243-48ab-9a0b-f93aeb582594
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327120001:
+            id: 663f9288-87ae-48f1-bb78-c58eb1ef057b
+            partitioner:
+  pandas_20260327120103:
+    type: pandas
+    id: 964bfd1e-91fc-4d18-83b8-96a27a9c0309
+    assets:
+      data_20260327120103:
+        type: dataframe
+        id: 884c35c3-d9c5-4635-b5af-22505ba3c3fe
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327120103:
+            id: ac028db0-95ba-433a-a7e7-705185a3431d
+            partitioner:
+  pandas_20260327120154:
+    type: pandas
+    id: a9717477-4120-459d-ad5e-6f62403ef7a9
+    assets:
+      data_20260327120154:
+        type: dataframe
+        id: f1e2707c-5379-4204-855d-b736ca3c05e3
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327120154:
+            id: 44a949d8-8612-4bd5-9a3a-7bbf2c1eb143
+            partitioner:
+  pandas_20260327120417:
+    type: pandas
+    id: 7bae7704-f13a-4456-92d1-0d796945c65e
+    assets:
+      data_20260327120417:
+        type: dataframe
+        id: eee5a73b-cd40-4e8f-8d06-59656681c4ac
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327120417:
+            id: 86d3799b-2504-4761-8dfc-f63362725fd2
+            partitioner:
+  pandas_20260327120503:
+    type: pandas
+    id: 2f339b9a-abf0-4073-b2a6-568013a0c82a
+    assets:
+      data_20260327120503:
+        type: dataframe
+        id: d0eea73c-5897-492c-83dd-1289f448906d
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327120503:
+            id: 2de3caf7-27fe-4757-be4b-e6ec283433ec
+            partitioner:
+  pandas_20260327120605:
+    type: pandas
+    id: 676a8fb7-27f3-47af-839f-c8681e4e5d38
+    assets:
+      data_20260327120605:
+        type: dataframe
+        id: 6faafc1b-2d8c-4bbb-8476-6b003a4c2ccf
+        batch_metadata: {}
+        batch_definitions:
+          batch_20260327120605:
+            id: ecaaa2dc-5b83-4c6f-b533-3317dcbe71a5
+            partitioner:
+analytics_enabled:
+data_context_id: d7da8ca4-aa96-43cf-a7fd-cb042b91bbdc
